@@ -1,6 +1,6 @@
 # Chrome Web Store release checklist
 
-Still 0.1.0 is a Phase 1 candidate. Automated checks do not establish store approval.
+Still 0.2.0 is a Phase 2 candidate. Automated checks do not establish store approval.
 
 ## Reproducible technical gate
 
@@ -15,7 +15,7 @@ npm audit --audit-level=high
 npm run package
 ```
 
-Artifacts: `release/still-0.1.0.zip`, listing images in `release/store-assets/`,
+Artifacts: `release/still-0.2.0.zip`, listing images in `release/store-assets/`,
 browser evidence in `test-results/`. The ZIP contains only `dist/` contents with
 the manifest at its root. Icons and runtime license notices are bundled. No remote
 code, source maps, dev server, or node_modules belongs in the ZIP.
@@ -34,33 +34,44 @@ for the day. Choose light or dark, pick your colors, add your photos, and arrang
 widgets. Create profiles for work and downtime. Quick actions put tools a keyboard
 shortcut away. Back up your whole space, including photos.
 
-Everything stays on your device. No account, tracking, analytics, or required
-permissions. Searches and shortcut visits connect only when you choose to open
-them. Weather, online wallpapers and suggestions are not included in this version.
+Your notes and tasks stay on your device. No account, tracking, analytics or
+required permissions. Optional weather, Wikipedia topic suggestions and Commons
+wallpapers connect only after separate consent; Online settings explain each
+provider and the information sent. Searches and shortcut visits navigate on demand.
 Timers do not send notifications while all Still tabs are closed.
 
 **Single purpose:** Replace the browser’s new-tab page with a user-customizable,
 local personal workspace. Every widget and control serves that page.
 
-**Permissions:** None. `chrome_url_overrides.newtab` provides the replacement;
-extension-origin storage does not need the Chrome `storage` API permission.
+**Permissions:** None required. Optional geolocation supports a one-time location
+reading; optional host access covers six exact weather/Wikimedia hosts. Each
+connection is enabled separately. See [Phase 2](PHASE_2.md) for the exact hosts and
+justifications. `chrome_url_overrides.newtab` supplies the replacement; local
+storage does not require the Chrome `storage` API permission.
 
 ## Publisher/manual gates — not completed automatically
 
 - Verify ownership, desired product name/trademarks, and supported browsers.
+- Resolve Open-Meteo provider terms for the intended distribution. Its free endpoint
+  is noncommercial; commercial release requires an appropriate provider arrangement.
+- Recheck Commons licenses and attribution, provider API availability and policies.
 - Register/verify the publisher account and required account security.
 - Publish `docs/PRIVACY.md` at a stable HTTPS URL. Local-only data still needs
   accurate disclosure; this source file alone is not a hosted policy.
 - Verify publisher/support details and that the issue tracker is available to
   users. Replace it if the repository is private.
 - Complete dashboard data-use answers consistently with the policy. Disclose local
-  content handling and user-triggered navigation. No browsing history, location,
-  authentication, or telemetry is collected.
+  content handling, optional rounded location transmission, typed suggestion text,
+  image downloads and user-triggered navigation. No browsing history, accounts or
+  telemetry. Match every dashboard answer to the published privacy policy.
 - Inspect generated 1280×800 screenshots and 440×280 promotional tile. Upload
   accurate screenshots and listing assets; provide the 128×128 store icon.
 - Manually test stable Chrome on Windows/macOS, 200% zoom, high contrast, keyboard,
   screen readers, system-theme changes and real sleep/resume. Linux Chromium
   automation does not cover those platforms or human usability.
+- Manually exercise real optional permission prompts: accept, deny, dismiss, revoke
+  in Chrome, re-enable, and one-time location denial. Confirm v1-to-v2 upgrades keep
+  existing data and do not enable any connection. Test provider outages and offline rotation.
 - Verify install/update/uninstall, extension conflicts/new-tab ownership, data
   removal, long content, disk-full behavior and backup safety.
 - Upload the tested ZIP, resolve dashboard validation, select distribution, submit

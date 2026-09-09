@@ -2,13 +2,13 @@
 
 ## Startup and isolation
 
-`main.tsx` renders after reading a bounded, validated version-1 local snapshot.
+`main.tsx` renders after reading a bounded, validated version-2 local snapshot (version 1 migrates on read).
 Default profile IDs are deterministic so fresh tabs agree. Preact escapes user
 content; no innerHTML. The build validator measures the entire static import
 graph, not just the entry file. Size measurements are not universal startup times.
 
 Optional widgets/settings are separate local chunks. No remote resources, polling,
-worker, or analytics startup. Animations are opt-out and reduced-motion aware.
+worker, or analytics startup in the default configuration. Animations are opt-out and reduced-motion aware.
 No opacity fade delays readable first paint. Hidden tabs stop timer ticks.
 
 ## Persistence contract
@@ -34,8 +34,8 @@ IndexedDB, so a failed settings write does not destroy existing photos.
 
 ## Security boundaries
 
-- MV3 new-tab override only. No required or optional permissions.
-- `script-src 'self'`, `connect-src 'none'`, `object-src 'none'`, `base-uri 'none'`.
+- MV3 new-tab override only. No required permissions; six optional provider hosts and one-time geolocation.
+- `script-src 'self'`, six exact HTTPS connect origins, `object-src 'none'`, `base-uri 'none'`.
 - Inline styles support validated CSS tokens. Inline scripts, eval, remote
   executable code and object embedding are blocked.
 - Images are packaged files or local blob/data resources; no HTTP image URLs.
@@ -60,3 +60,17 @@ provider services separate. Before networking, amend the plan, disclosures,
 permissions, cache/retry/error semantics, deletion controls and CSP. Increment
 schema versions for incompatible changes and add migrations with boundary tests
 before rewriting snapshots. Keep earlier ZIPs/backups for upgrade/rollback testing.
+
+## Optional connections
+
+See [Phase 2 architecture](PHASE_2.md) for consent, permission, provider, caching,
+cancellation and restore contracts. The storage key remains `still.settings.v1`
+for installed-user continuity, while its payload version is 2. Unknown future
+versions remain locked for recovery. Backup envelope version remains 1 and accepts
+version-1 or version-2 settings. Migration itself does not rewrite the source.
+
+The extension browser is the permission authority. Vite preview has no extension
+permission API and uses the same explicit local consent plus CSP and fetch
+allowlists. Permission-denial/revocation browser tests inject a typed Chrome API
+mock; the real unpacked extension is separately smoke-tested. Real Chrome prompt
+acceptance/dismissal remains a manual platform release gate.

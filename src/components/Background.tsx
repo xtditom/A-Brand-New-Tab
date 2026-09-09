@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
 import type { Appearance } from '../services/schema';
 import { getImage } from '../services/images';
 import { notifyError } from '../services/store';
 import { useNow } from '../services/time';
+
+const OnlineBackground = lazy(() => import('./network/OnlineBackground'));
 
 export function Background({ appearance }: { appearance: Appearance }) {
   const [image, setImage] = useState('');
@@ -35,6 +38,12 @@ export function Background({ appearance }: { appearance: Appearance }) {
       if (url) URL.revokeObjectURL(url);
     };
   }, [appearance.background, id]);
+  if (appearance.background === 'online')
+    return (
+      <Suspense fallback={<div class="background background-aurora" aria-hidden="true" />}>
+        <OnlineBackground appearance={appearance} />
+      </Suspense>
+    );
   return (
     <div
       class={`background background-${appearance.background}`}

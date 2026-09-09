@@ -98,7 +98,6 @@ export default function App() {
     !profile.widgets.length;
   return (
     <>
-      <Background appearance={appearance} />
       <a class="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -199,7 +198,11 @@ export default function App() {
                     </p>
                   }
                 >
-                  <WidgetGrid profile={profile} editing={editing} />
+                  <WidgetGrid
+                    profile={profile}
+                    editing={editing}
+                    onSettings={() => openSettings('online')}
+                  />
                 </Suspense>
               </ErrorBoundary>
             </>
@@ -227,6 +230,7 @@ export default function App() {
             </button>
           </div>
         </footer>
+        <Background appearance={appearance} />
       </div>
       <Suspense
         fallback={

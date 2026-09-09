@@ -212,7 +212,7 @@ test('corrupt storage is preserved until explicit reset', async ({ page }) => {
   await expect(page.getByText('Everything has been reset. A fresh start.')).toBeVisible();
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('still.settings.v1')!).version),
-  ).toBe(1);
+  ).toBe(2);
 });
 test('malformed imports preserve data, valid backup restore requires confirmation', async ({
   page,
@@ -256,7 +256,14 @@ test('every settings section is accessible in light and dark themes', async ({ p
     const navigation = page.getByRole('navigation', { name: 'Customization sections' });
     await navigation.getByRole('button', { name: 'Appearance', exact: true }).click();
     await page.getByRole('button', { name: theme, exact: true }).click();
-    for (const section of ['Appearance', 'Widgets', 'Shortcuts', 'Profiles', 'Your data']) {
+    for (const section of [
+      'Appearance',
+      'Widgets',
+      'Shortcuts',
+      'Profiles',
+      'Online',
+      'Your data',
+    ]) {
       await navigation.getByRole('button', { name: section, exact: true }).click();
       const violations = (await new AxeBuilder({ page }).analyze()).violations;
       expect(

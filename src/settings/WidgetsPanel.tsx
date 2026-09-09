@@ -173,7 +173,7 @@ export default function WidgetsPanel({
       </fieldset>
       <p class="hint">
         <Icon name="shield" size={15} />
-        Every widget works offline. Hiding one keeps its data.
+        Local widgets work offline; weather needs optional setup. Hiding one keeps its data.
       </p>
       <button class="button full-width" disabled={!profile.widgets.length} onClick={onArrange}>
         <Icon name="grid" size={17} />

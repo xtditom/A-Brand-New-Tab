@@ -8,7 +8,7 @@ wall, feeds, ads, accounts, telemetry, or requests on startup.
 
 ## Phases and acceptance gates
 
-### Phase 1 / offline MVP (this implementation)
+### Phase 1 / offline MVP (complete)
 
 1. Foundation: strict TypeScript, Preact, Vite, MV3, versioned validated storage.
 2. Minimal page: digital/analog clock, date, greeting, engine selection, custom
@@ -23,15 +23,13 @@ wall, feeds, ads, accounts, telemetry, or requests on startup.
 6. Gates: typecheck, unit tests, browser flows, accessibility scan, real unpacked
    Chromium extension smoke test, bundle budgets, CSP and manifest checks.
 
-### Phase 2 / separately gated network features
+### Phase 2 / separately gated network features (implemented)
 
-Weather (manual city first, optional location), explicitly disclosed search
-suggestions, and licensed internet wallpaper providers. Before implementation:
-choose providers and verify terms, retention, attribution, CORS and availability.
-Request narrowly scoped optional host/geolocation permissions only on explicit
-enable actions. Cache results; abort stale requests; provide revoke/delete controls.
-Never transmit queries to suggestions until separately enabled. No disabled
-placeholder widgets in Phase 1 pretending these integrations are available.
+Weather via Open-Meteo (manual city first, optional one-time location), English
+Wikipedia topic suggestions, and curated Commons wallpapers. Each uses explicit
+consent, narrow optional permissions, caching, cancellation and revoke/delete
+controls. Backup restore disables all connections. See [Phase 2](PHASE_2.md) for
+provider terms, data contracts, milestones and source references.
 
 ### Advanced
 
@@ -71,7 +69,7 @@ No browser storage permission is needed. Settings are local, never Chrome Sync.
 
 Warm neutral typography, restrained sage accent, quiet gradients and generous
 space. A persistent Customize control opens a keyboard-accessible drawer with
-Appearance, Widgets, Shortcuts, Profiles and Your data tabs. Reordering supports
+Appearance, Widgets, Shortcuts, Profiles, Online and Your data tabs. Reordering supports
 drag-and-drop and explicit up/down buttons. Widget widths are grid spans, with
 single-column layouts on narrow screens. Ctrl/Cmd+K opens quick actions; `/` focuses
 search outside editable controls. Native dialog provides focus isolation and

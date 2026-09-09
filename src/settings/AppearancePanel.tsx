@@ -5,7 +5,13 @@ import { deleteImage, prepareImage, saveImage } from '../services/images';
 import { Field, Range, Toggle } from './Controls';
 import { Icon } from '../components/Icon';
 
-export default function AppearancePanel({ profile }: { profile: Profile }) {
+export default function AppearancePanel({
+  profile,
+  onOnline,
+}: {
+  profile: Profile;
+  onOnline: () => void;
+}) {
   const a = profile.appearance;
   const [busy, setBusy] = useState(false);
   const set = <K extends keyof Appearance>(key: K, value: Appearance[K]) =>
@@ -124,6 +130,14 @@ export default function AppearancePanel({ profile }: { profile: Profile }) {
             </button>
           ))}
         </div>
+        <p class="hint">
+          {a.background === 'online'
+            ? 'An online wallpaper is active in this profile.'
+            : 'Want an occasional change of scenery?'}
+        </p>
+        <button class="text-button" onClick={onOnline}>
+          Explore optional online wallpapers
+        </button>
         {(a.background === 'solid' || a.background === 'image') && (
           <Field label="Background color">
             <input
@@ -206,7 +220,7 @@ export default function AppearancePanel({ profile }: { profile: Profile }) {
             )}
           </div>
         )}
-        {(a.background === 'image' || a.background === 'solid') && (
+        {['image', 'solid', 'online'].includes(a.background) && (
           <Range
             label="Background dimming"
             min={0}

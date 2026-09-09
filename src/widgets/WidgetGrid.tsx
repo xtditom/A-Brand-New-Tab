@@ -7,7 +7,8 @@ import { Icon } from '../components/Icon';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { catalog } from './catalog';
 
-const widgets: Record<WidgetId, ComponentType<{ profile: Profile }>> = {
+const widgets: Record<WidgetId, ComponentType<{ profile: Profile; onSettings: () => void }>> = {
+  weather: lazy(() => import('./Weather')),
   tasks: lazy(() => import('./Productivity').then((m) => ({ default: m.Tasks }))),
   notes: lazy(() => import('./Productivity').then((m) => ({ default: m.Notes }))),
   focus: lazy(() => import('./Productivity').then((m) => ({ default: m.Focus }))),
@@ -18,7 +19,15 @@ const widgets: Record<WidgetId, ComponentType<{ profile: Profile }>> = {
   world: lazy(() => import('./Perspective').then((m) => ({ default: m.WorldClocks }))),
   quote: lazy(() => import('./Perspective').then((m) => ({ default: m.Quote }))),
 };
-export default function WidgetGrid({ profile, editing }: { profile: Profile; editing: boolean }) {
+export default function WidgetGrid({
+  profile,
+  editing,
+  onSettings,
+}: {
+  profile: Profile;
+  editing: boolean;
+  onSettings: () => void;
+}) {
   const [dragged, setDragged] = useState<WidgetId | null>(null);
   const move = (id: WidgetId, to: number) =>
     updateProfile(profile.id, (p) => {
@@ -119,7 +128,7 @@ export default function WidgetGrid({ profile, editing }: { profile: Profile; edi
                   </p>
                 }
               >
-                <Widget profile={profile} />
+                <Widget profile={profile} onSettings={onSettings} />
               </Suspense>
             </ErrorBoundary>
           </article>

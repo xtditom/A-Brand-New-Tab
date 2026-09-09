@@ -56,6 +56,13 @@ export default function CommandPalette({
         action: () => onSettings('shortcuts'),
       },
       {
+        id: 'online',
+        title: 'Online connections & permissions',
+        detail: 'YOUR CHOICE',
+        icon: 'world',
+        action: () => onSettings('online'),
+      },
+      {
         id: 'data',
         title: 'Privacy, backup & restore',
         detail: 'YOUR DATA',

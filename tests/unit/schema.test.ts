@@ -28,7 +28,7 @@ describe('versioned settings', () => {
     expect(settingsSchema.safeParse(s).success).toBe(false);
   });
   it('rejects a future schema', () =>
-    expect(settingsSchema.safeParse({ ...defaultSettings(), version: 2 }).success).toBe(false));
+    expect(settingsSchema.safeParse({ ...defaultSettings(), version: 99 }).success).toBe(false));
   it('rejects broken active profile references and duplicate profile IDs', () => {
     const s = defaultSettings();
     expect(settingsSchema.safeParse({ ...s, activeProfile: 'missing' }).success).toBe(false);

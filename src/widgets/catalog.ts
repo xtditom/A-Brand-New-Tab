@@ -46,6 +46,13 @@ export const catalog: {
     icon: 'world',
   },
   {
+    id: 'weather',
+    name: 'Weather',
+    description: 'Your forecast, with optional city or location setup.',
+    icon: 'sun',
+    tag: 'ONLINE · OPTIONAL',
+  },
+  {
     id: 'quote',
     name: 'A moment of perspective',
     description: 'A quiet thought for each day.',

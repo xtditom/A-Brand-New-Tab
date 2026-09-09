@@ -6,22 +6,29 @@ const manifest = JSON.parse(await readFile('dist/manifest.json', 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.chrome_url_overrides.newtab, 'index.html');
 assert.equal(manifest.version, JSON.parse(await readFile('package.json', 'utf8')).version);
-for (const key of [
-  'permissions',
-  'host_permissions',
-  'optional_permissions',
-  'optional_host_permissions',
-  'content_scripts',
-])
+for (const key of ['permissions', 'host_permissions', 'content_scripts'])
   assert(!manifest[key]?.length, `Unexpected ${key}`);
+assert.deepEqual(manifest.optional_permissions, ['geolocation']);
+const hosts = [
+  'api.open-meteo.com',
+  'geocoding-api.open-meteo.com',
+  'en.wikipedia.org',
+  'commons.wikimedia.org',
+  'upload.wikimedia.org',
+  'thumb.wikimedia.org',
+];
+assert.deepEqual(
+  manifest.optional_host_permissions,
+  hosts.map((host) => `https://${host}/*`),
+);
+assert(
+  manifest.content_security_policy.extension_pages.includes(
+    `connect-src ${hosts.map((host) => `https://${host}`).join(' ')};`,
+  ),
+);
 assert(!manifest.background, 'No background execution is needed.');
 const csp = manifest.content_security_policy.extension_pages;
-for (const directive of [
-  "script-src 'self'",
-  "connect-src 'none'",
-  "object-src 'none'",
-  "base-uri 'none'",
-])
+for (const directive of ["script-src 'self'", "object-src 'none'", "base-uri 'none'"])
   assert(csp.includes(directive));
 assert(!csp.includes('unsafe-eval'));
 for (const path of Object.values(manifest.icons)) assert((await stat(`dist/${path}`)).size > 0);

@@ -1,3 +1,4 @@
+import { useConnections } from '../services/network/connections';
 import { useState } from 'preact/hooks';
 import { createBackup, downloadJson, parseBackup, stageBackup } from '../services/backup';
 import { defaultSettings } from '../services/schema';
@@ -5,6 +6,7 @@ import { clearImages } from '../services/images';
 import { getSettings, notifyError, replaceSettings, STORAGE_KEY } from '../services/store';
 import { Icon } from '../components/Icon';
 export default function DataPanel() {
+  const connections = useConnections();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [reset, setReset] = useState(false);
@@ -32,21 +34,21 @@ export default function DataPanel() {
         <Icon name="shield" size={28} />
         <h4>A little peace of mind.</h4>
         <p>
-          No tracking. No accounts. No background requests. Your notes, tasks, images, and settings
-          stay in this browser.
+          No tracking. No accounts. Online features require your consent. Your notes, tasks, images,
+          and settings stay in this browser.
         </p>
         <div class="privacy-stats">
           <div>
             <strong>0</strong>
-            <span>permissions</span>
+            <span>required permissions</span>
           </div>
           <div>
             <strong>0</strong>
             <span>trackers</span>
           </div>
           <div>
-            <strong>100%</strong>
-            <span>local storage</span>
+            <strong>{Object.values(connections).filter(Boolean).length}</strong>
+            <span>online connections</span>
           </div>
         </div>
       </div>
@@ -54,7 +56,8 @@ export default function DataPanel() {
         <legend>Backup & restore</legend>
         <p class="hint">
           Backups include every profile, note, task, event, timer, and uploaded background. Keep the
-          file somewhere private; it isn’t encrypted.
+          file somewhere private; it isn’t encrypted. Saved weather locations are included. Network
+          consent and downloaded online photos are excluded.
         </p>
         <div class="button-row">
           <button
@@ -105,7 +108,8 @@ export default function DataPanel() {
             <h4>Replace your current data?</h4>
             <p>
               This backup contains {pending.profiles} profile(s) and {pending.images} background(s).
-              All current profiles will be replaced. Export first to keep a copy.
+              All current profiles will be replaced and online connections disabled. Export first to
+              keep a copy.
             </p>
             <div class="button-row">
               <button
@@ -114,6 +118,12 @@ export default function DataPanel() {
                 onClick={() =>
                   void perform(async () => {
                     const staged = await stageBackup(pending.raw);
+                    try {
+                      await (await import('../services/network/connections')).resetConnections();
+                    } catch (error) {
+                      await staged.rollback();
+                      throw error;
+                    }
                     if (!replaceSettings(staged.settings)) {
                       await staged.rollback();
                       throw new Error('Restore failed. Existing settings were preserved.');
@@ -152,9 +162,9 @@ export default function DataPanel() {
           </p>
           <h4>No invisible connections</h4>
           <p>
-            Search suggestions, online wallpapers, weather services, analytics, and browsing-history
-            access are absent from this version. All fonts and icons are bundled or already on your
-            device.
+            Weather, Wikipedia suggestions, and Commons wallpapers are off by default. Online
+            settings explain each provider and the data sent before you enable it. No analytics or
+            browsing-history access. All fonts and icons are bundled or already on your device.
           </p>
           <h4>Your browser, your control</h4>
           <p>
@@ -206,6 +216,7 @@ export default function DataPanel() {
                 disabled={busy}
                 onClick={() =>
                   void perform(async () => {
+                    await (await import('../services/network/connections')).resetConnections();
                     if (!replaceSettings(defaultSettings()))
                       throw new Error('Reset could not be saved.');
                     await clearImages();

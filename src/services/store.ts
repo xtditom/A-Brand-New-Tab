@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
-import { defaultSettings, settingsSchema, type Profile, type Settings } from './schema';
+import {
+  defaultSettings,
+  settingsSchema,
+  persistedSettingsSchema,
+  type Profile,
+  type Settings,
+} from './schema';
 
 export const STORAGE_KEY = 'still.settings.v1';
 const listeners = new Set<() => void>();
@@ -7,7 +13,7 @@ let error = '';
 let locked = false;
 function read(): Settings {
   const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? settingsSchema.parse(JSON.parse(raw)) : defaultSettings();
+  return raw ? persistedSettingsSchema.parse(JSON.parse(raw)) : defaultSettings();
 }
 let state: Settings;
 try {

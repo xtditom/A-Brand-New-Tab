@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { settingsSchema, type Settings } from './schema';
+import { persistedSettingsSchema, type Settings } from './schema';
 import { deleteImage, getImage, imageDataUrl, prepareImage, saveImage } from './images';
 
 const backupSchema = z
@@ -7,7 +7,7 @@ const backupSchema = z
     format: z.literal('still-backup'),
     version: z.literal(1),
     exportedAt: z.string().max(80),
-    settings: settingsSchema,
+    settings: persistedSettingsSchema,
     images: z
       .array(
         z.object({

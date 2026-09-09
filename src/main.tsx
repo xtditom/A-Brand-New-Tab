@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/page.css';
 import './styles/settings.css';
 import './styles/widgets.css';
+import './styles/online.css';
 
 render(
   <ErrorBoundary>

@@ -10,6 +10,7 @@ export const widgetIds = [
   'calendar',
   'world',
   'quote',
+  'weather',
 ] as const;
 export type WidgetId = (typeof widgetIds)[number];
 const id = z
@@ -41,8 +42,14 @@ export const engines = {
 export const appearanceSchema = z.object({
   theme: z.enum(['dark', 'light', 'auto']),
   accent: color,
-  background: z.enum(['aurora', 'dusk', 'sand', 'solid', 'image']),
+  background: z.enum(['aurora', 'dusk', 'sand', 'solid', 'image', 'online']),
   backgroundColor: color,
+  wallpaper: z
+    .object({
+      rotation: z.enum(['off', 'daily', 'hourly']),
+      index: z.number().int().min(0).max(1000000),
+    })
+    .default({ rotation: 'daily', index: 0 }),
   imageIds: z
     .array(id)
     .max(6)
@@ -103,6 +110,18 @@ export const profileSchema = z.object({
     .max(100)
     .refine(uniqueIds, 'Duplicate task.'),
   notes: text(20000),
+  weather: z
+    .object({
+      location: z
+        .object({
+          name: text(120).min(1),
+          latitude: z.number().min(-90).max(90),
+          longitude: z.number().min(-180).max(180),
+        })
+        .nullable(),
+      units: z.enum(['celsius', 'fahrenheit']),
+    })
+    .default({ location: null, units: 'celsius' }),
   focus: z.object({ text: text(200), done: z.boolean() }),
   pomodoro: z.object({
     phase: z.enum(['focus', 'break']),
@@ -143,7 +162,7 @@ export const profileSchema = z.object({
 });
 export const settingsSchema = z
   .object({
-    version: z.literal(1),
+    version: z.literal(2),
     activeProfile: id,
     profiles: z.array(profileSchema).min(1).max(8),
   })
@@ -152,6 +171,12 @@ export const settingsSchema = z
     (v) => new Set(v.profiles.map((p) => p.id)).size === v.profiles.length,
     'Duplicate profile.',
   );
+// Read old documents without writing until the next successful user edit.
+export const persistedSettingsSchema = z.preprocess((value) => {
+  if (typeof value === 'object' && value !== null && 'version' in value && value.version === 1)
+    return { ...value, version: 2 };
+  return value;
+}, settingsSchema);
 export type Settings = z.infer<typeof settingsSchema>;
 export type Profile = z.infer<typeof profileSchema>;
 export type Appearance = z.infer<typeof appearanceSchema>;
@@ -168,6 +193,7 @@ export function defaultProfile(name = 'Personal', profileId: string = newId()): 
       accent: '#c5d7b5',
       background: 'aurora',
       backgroundColor: '#171b19',
+      wallpaper: { rotation: 'daily', index: 0 },
       imageIds: [],
       rotate: false,
       rotationMinutes: 60,
@@ -194,6 +220,7 @@ export function defaultProfile(name = 'Personal', profileId: string = newId()): 
     widgets: [],
     tasks: [],
     notes: '',
+    weather: { location: null, units: 'celsius' },
     focus: { text: '', done: false },
     pomodoro: {
       phase: 'focus',
@@ -207,5 +234,5 @@ export function defaultProfile(name = 'Personal', profileId: string = newId()): 
 }
 export function defaultSettings(): Settings {
   const profile = defaultProfile('Personal', 'personal');
-  return { version: 1, activeProfile: profile.id, profiles: [profile] };
+  return { version: 2, activeProfile: profile.id, profiles: [profile] };
 }

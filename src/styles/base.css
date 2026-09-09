@@ -235,6 +235,7 @@ fieldset {
   color: var(--on-accent);
 }
 .button.primary:hover:not(:disabled) {
+  background: var(--accent);
   filter: brightness(1.08);
 }
 .button.small {
@@ -242,6 +243,7 @@ fieldset {
   min-height: 34px;
   font-size: 0.86em;
 }
+.button.danger:hover:not(:disabled),
 .button.danger {
   background: var(--danger);
   color: var(--bg);

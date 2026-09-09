@@ -8,13 +8,15 @@ const Appearance = lazy(() => import('./AppearancePanel'));
 const Widgets = lazy(() => import('./WidgetsPanel'));
 const Shortcuts = lazy(() => import('./ShortcutsPanel'));
 const Profiles = lazy(() => import('./ProfilesPanel'));
+const Online = lazy(() => import('./online/OnlinePanel'));
 const Data = lazy(() => import('./DataPanel'));
-export type SettingsTab = 'appearance' | 'widgets' | 'shortcuts' | 'profiles' | 'data';
+export type SettingsTab = 'appearance' | 'widgets' | 'shortcuts' | 'profiles' | 'data' | 'online';
 const tabs: { id: SettingsTab; name: string; icon: string }[] = [
   { id: 'appearance', name: 'Appearance', icon: 'sun' },
   { id: 'widgets', name: 'Widgets', icon: 'grid' },
   { id: 'shortcuts', name: 'Shortcuts', icon: 'link' },
   { id: 'profiles', name: 'Profiles', icon: 'user' },
+  { id: 'online', name: 'Online', icon: 'world' },
   { id: 'data', name: 'Your data', icon: 'shield' },
 ];
 export default function SettingsDrawer({
@@ -56,10 +58,13 @@ export default function SettingsDrawer({
               </p>
             }
           >
-            {tab === 'appearance' && <Appearance profile={profile} key={profile.id} />}
+            {tab === 'appearance' && (
+              <Appearance profile={profile} key={profile.id} onOnline={() => setTab('online')} />
+            )}
             {tab === 'widgets' && <Widgets profile={profile} onArrange={onArrange} />}
             {tab === 'shortcuts' && <Shortcuts profile={profile} key={profile.id} />}
             {tab === 'profiles' && <Profiles profile={profile} settings={settings} />}
+            {tab === 'online' && <Online profile={profile} key={profile.id} />}
             {tab === 'data' && <Data />}
           </Suspense>
         </ErrorBoundary>
@@ -69,7 +74,7 @@ export default function SettingsDrawer({
           <span class="status-dot" />
           {error ? 'Check storage status' : 'Saved on this device'}
         </span>
-        <span>Still · v0.1.0</span>
+        <span>Still · v0.2.0</span>
       </footer>
     </Modal>
   );

@@ -2,9 +2,10 @@
 
 A quiet, local-first new tab. Minimal by default; useful when you make it yours.
 
-**Phase 1 is implemented:** an offline foundation with no permissions, accounts,
-analytics, remote assets, or background network requests. The phased
-[product and architecture plan](docs/PRODUCT_PLAN.md) records the next milestones.
+**Phase 2 is implemented:** the offline foundation plus separately enabled weather,
+Wikipedia topic suggestions and licensed Commons wallpapers. No required permissions,
+accounts or analytics; no network requests in the default experience. See the
+[product plan](docs/PRODUCT_PLAN.md) and [Phase 2 design](docs/PHASE_2.md).
 
 ## Run it
 
@@ -42,6 +43,9 @@ directory so the unpacked extension retains its identity and local data.
   dimming, typography, text size, spacing, radius, blur, opacity, and page width.
 - **Layouts:** drag widget headers or use accessible move buttons; switch normal
   and wide sizes. Up to eight independent profiles, with duplication.
+- **Online:** manual-city or one-time location weather, Wikipedia topic suggestions,
+  and three curated Commons landscapes with rotation and attribution. Each feature
+  has a disclosure, separate consent, narrow optional permissions and cache removal.
 - **Your data:** JSON export/import with photos, validation and restore preview,
   raw recovery export, individual section resets, and a confirmed full reset.
 
@@ -67,7 +71,7 @@ backups, quota failures, photo backup round trips, and the actual MV3 override i
 Chromium. Review images are generated in `test-results/` and listing assets in
 `release/store-assets/`. Use `npm run check` for the full gate.
 
-`npm run package` creates `release/still-0.1.0.zip` with the manifest at its root.
+`npm run package` creates `release/still-0.2.0.zip` with the manifest at its root.
 The validator rejects unexpected permissions, remote/dynamic scripts, missing
 icons, and oversized startup/total JavaScript. The lockfile pins installed versions.
 `npm run format` formats source; `npm run format:check` verifies formatting.
@@ -95,9 +99,11 @@ and the [Chrome Web Store release checklist](docs/RELEASE.md).
 
 ## Scope and known limits
 
-Weather, search suggestions and online wallpapers are **Phase 2**, requiring
-provider/terms review and separately enabled network permissions. There are no
-placeholder integrations or permission requests in this release.
+Open-Meteo’s free endpoint is for **noncommercial use**, without an uptime guarantee.
+Commercial distribution requires an appropriate provider arrangement before release.
+Suggestions are English Wikipedia topics, not general web autocomplete. Online
+consent is device-wide and never restored from a backup. Weather locations are
+rounded but potentially identifying; see the [privacy policy](docs/PRIVACY.md).
 
 Timers reconcile elapsed time after sleep/reopening; they do not notify while all
 Still tabs are closed. Calendar events are local, all-day entries. The calculator
@@ -107,6 +113,6 @@ Simultaneous storage writes are last-write-wins; there is no collaborative editi
 or cloud sync. Custom photo/color combinations may require dimming for readability.
 Backups are unencrypted.
 
-This is a tested Phase 1 release candidate, **not a published or store-approved
+This is a tested Phase 2 release candidate, **not a published or store-approved
 extension**. Publishing the privacy policy, verifying publisher/support details,
 manual assistive-technology/platform review, and store submission remain human gates.
