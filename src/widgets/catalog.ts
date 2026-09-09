@@ -1,12 +1,54 @@
 import type { WidgetId } from '../services/schema';
-export const catalog: { id: WidgetId; name: string; description: string; icon: string; tag?: string }[] = [
-  { id: 'focus', name: 'Daily focus', description: 'One thing that matters today.', icon: 'focus', tag: 'START HERE' },
+export const catalog: {
+  id: WidgetId;
+  name: string;
+  description: string;
+  icon: string;
+  tag?: string;
+}[] = [
+  {
+    id: 'focus',
+    name: 'Daily focus',
+    description: 'One thing that matters today.',
+    icon: 'focus',
+    tag: 'START HERE',
+  },
   { id: 'tasks', name: 'Tasks', description: 'A little less on your mind.', icon: 'tasks' },
-  { id: 'notes', name: 'Quick notes', description: 'Catch a thought before it goes.', icon: 'notes' },
-  { id: 'pomodoro', name: 'Focus timer', description: 'Find your rhythm. Take a break.', icon: 'clock' },
-  { id: 'timer', name: 'Timer & stopwatch', description: 'Make a little time for anything.', icon: 'clock' },
-  { id: 'calculator', name: 'Calculator', description: 'Quick answers, right here.', icon: 'calculator' },
+  {
+    id: 'notes',
+    name: 'Quick notes',
+    description: 'Catch a thought before it goes.',
+    icon: 'notes',
+  },
+  {
+    id: 'pomodoro',
+    name: 'Focus timer',
+    description: 'Find your rhythm. Take a break.',
+    icon: 'clock',
+  },
+  {
+    id: 'timer',
+    name: 'Timer & stopwatch',
+    description: 'Make a little time for anything.',
+    icon: 'clock',
+  },
+  {
+    id: 'calculator',
+    name: 'Calculator',
+    description: 'Quick answers, right here.',
+    icon: 'calculator',
+  },
   { id: 'calendar', name: 'Calendar', description: 'Your days, at a glance.', icon: 'calendar' },
-  { id: 'world', name: 'World clocks', description: 'A little closer, across time zones.', icon: 'world' },
-  { id: 'quote', name: 'A moment of perspective', description: 'A quiet thought for each day.', icon: 'quote' },
+  {
+    id: 'world',
+    name: 'World clocks',
+    description: 'A little closer, across time zones.',
+    icon: 'world',
+  },
+  {
+    id: 'quote',
+    name: 'A moment of perspective',
+    description: 'A quiet thought for each day.',
+    icon: 'quote',
+  },
 ];

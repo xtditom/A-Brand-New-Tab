@@ -3,7 +3,9 @@ import type { TimerState } from './schema';
 
 export function timerValue(timer: TimerState, now = Date.now()): number {
   const elapsed = timer.startedAt === null ? 0 : Math.max(0, now - timer.startedAt);
-  return timer.mode === 'stopwatch' ? Math.min(86400000, timer.remaining + elapsed) : Math.max(0, timer.remaining - elapsed);
+  return timer.mode === 'stopwatch'
+    ? Math.min(86400000, timer.remaining + elapsed)
+    : Math.max(0, timer.remaining - elapsed);
 }
 export function formatDuration(ms: number): string {
   const s = Math.ceil(ms / 1000);
@@ -18,11 +20,16 @@ export function useNow(interval = 60000) {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
-      clearTimeout(timer); setNow(Date.now());
-      if (!document.hidden) timer = setTimeout(tick, interval - Date.now() % interval + 10);
+      clearTimeout(timer);
+      setNow(Date.now());
+      if (!document.hidden) timer = setTimeout(tick, interval - (Date.now() % interval) + 10);
     };
-    tick(); document.addEventListener('visibilitychange', tick);
-    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', tick); };
+    tick();
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', tick);
+    };
   }, [interval]);
   return now;
 }

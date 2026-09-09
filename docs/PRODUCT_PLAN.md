@@ -1,6 +1,7 @@
 # Still — A Brand New Tab
 
 ## Product
+
 A quiet starting point, with useful tools on demand. Default: a clock, greeting,
 search, and four editable shortcuts. Every other widget is opt-in. No onboarding
 wall, feeds, ads, accounts, telemetry, or requests on startup.
@@ -8,6 +9,7 @@ wall, feeds, ads, accounts, telemetry, or requests on startup.
 ## Phases and acceptance gates
 
 ### Phase 1 / offline MVP (this implementation)
+
 1. Foundation: strict TypeScript, Preact, Vite, MV3, versioned validated storage.
 2. Minimal page: digital/analog clock, date, greeting, engine selection, custom
    links and optional category presets. Search only navigates on submission.
@@ -22,6 +24,7 @@ wall, feeds, ads, accounts, telemetry, or requests on startup.
    Chromium extension smoke test, bundle budgets, CSP and manifest checks.
 
 ### Phase 2 / separately gated network features
+
 Weather (manual city first, optional location), explicitly disclosed search
 suggestions, and licensed internet wallpaper providers. Before implementation:
 choose providers and verify terms, retention, attribution, CORS and availability.
@@ -31,12 +34,14 @@ Never transmit queries to suggestions until separately enabled. No disabled
 placeholder widgets in Phase 1 pretending these integrations are available.
 
 ### Advanced
+
 Touch-friendly freeform widget positioning/resizing if user research supports it,
 optional recurring events and habit tracking, import adapters, localization,
 Firefox packaging, and optional alarms/notifications for closed-tab timers.
 Avoid integrations requiring account credentials until there is a clear need.
 
 ## Architecture and stack
+
 Preact provides declarative accessible UI with a small runtime; TypeScript catches
 model/API mistakes. Vite builds static, locally bundled assets. Zod validates
 untrusted backup and persisted data at runtime. No router, backend, UI framework,
@@ -53,15 +58,17 @@ remote fonts, icon CDN, service worker, or content script is needed.
 `docs/`: product plan, privacy policy, release checklist.
 
 ## State and persistence
+
 Small settings/data snapshots live in extension-origin localStorage for fast
 synchronous first paint, with strict limits and schema versioning. Writes merge
 against the latest snapshot and broadcast via storage events. Browser storage is
-not encrypted; users should not store secrets in notes. Same-field simultaneous
-edits are last-write-wins. Images live in IndexedDB, decoded and re-encoded locally,
+not encrypted; users should not store secrets in notes. Simultaneous
+writes are last-write-wins, including changes to different fields. Images live in IndexedDB, decoded and re-encoded locally,
 with size/count limits. Backups contain personal content and need safe handling.
 No browser storage permission is needed. Settings are local, never Chrome Sync.
 
 ## UI and navigation
+
 Warm neutral typography, restrained sage accent, quiet gradients and generous
 space. A persistent Customize control opens a keyboard-accessible drawer with
 Appearance, Widgets, Shortcuts, Profiles and Your data tabs. Reordering supports
@@ -71,6 +78,7 @@ search outside editable controls. Native dialog provides focus isolation and
 Escape behavior. Respect reduced motion; maintain visible keyboard focus.
 
 ## Privacy, release, and risks
+
 Phase 1 requests zero permissions, runs no background tasks, and only opens chosen
 search/shortcut destinations on user action. CSP denies network connections and
 remote scripts/images. No unsafe HTML, eval, remote executable code, history,
@@ -87,6 +95,7 @@ open, with no background notification promise. Each milestone runs relevant test
 and the production build; release gates are documented rather than assumed.
 
 References (reviewed 2026-09-09):
+
 - https://developer.chrome.com/docs/extensions/develop/ui/override-chrome-pages
 - https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy
 - https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions

@@ -1,1 +1,112 @@
-# A-Brand-New-Tab
+# Still — A Brand New Tab
+
+A quiet, local-first new tab. Minimal by default; useful when you make it yours.
+
+**Phase 1 is implemented:** an offline foundation with no permissions, accounts,
+analytics, remote assets, or background network requests. The phased
+[product and architecture plan](docs/PRODUCT_PLAN.md) records the next milestones.
+
+## Run it
+
+Requires Node.js 22.12+ (Node 24 recommended), npm, and Python 3 for packaging.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. Preview and extension storage are separate. To test the
+production CSP, use `npm run build` followed by `npm run preview`.
+
+## Install in Chrome
+
+```sh
+npm run build
+```
+
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Choose **Load unpacked** and select this repository’s `dist` directory.
+3. Open a new tab and accept Chrome’s new-tab change prompt if shown.
+
+After rebuilding, reload the extension from `chrome://extensions`. Keep the same
+directory so the unpacked extension retains its identity and local data.
+
+## Make it yours
+
+- **Essentials:** digital or analog clock, date, custom greeting, five search
+  engines, custom HTTP(S) shortcuts, and small optional shortcut preset categories.
+- **Optional widgets:** tasks, quick notes, daily focus, Pomodoro, timer/stopwatch,
+  arithmetic calculator, calendar with local events, world clocks, and daily thoughts.
+- **Appearance:** light/dark/system themes, arbitrary accent and solid colors,
+  three ambient gradients, six local photos per profile with automatic rotation,
+  dimming, typography, text size, spacing, radius, blur, opacity, and page width.
+- **Layouts:** drag widget headers or use accessible move buttons; switch normal
+  and wide sizes. Up to eight independent profiles, with duplication.
+- **Your data:** JSON export/import with photos, validation and restore preview,
+  raw recovery export, individual section resets, and a confirmed full reset.
+
+**Ctrl/Cmd+K** opens quick actions. **/** focuses search outside text inputs.
+**Escape** closes dialogs or exits arrangement. Tab and Shift+Tab navigate controls.
+
+Everything is optional, including the clock and search. Hidden widgets retain
+their data. Changes save automatically and appear in other open tabs.
+
+## Validate and package
+
+```sh
+npm test
+npm run build
+npx playwright install --with-deps chromium
+npm run test:e2e
+npm run package
+```
+
+The browser suite tests the production build/CSP, both themes, keyboard navigation,
+accessibility, responsive layouts, persistence, multi-tab updates, malformed
+backups, quota failures, photo backup round trips, and the actual MV3 override in
+Chromium. Review images are generated in `test-results/` and listing assets in
+`release/store-assets/`. Use `npm run check` for the full gate.
+
+`npm run package` creates `release/still-0.1.0.zip` with the manifest at its root.
+The validator rejects unexpected permissions, remote/dynamic scripts, missing
+icons, and oversized startup/total JavaScript. The lockfile pins installed versions.
+`npm run format` formats source; `npm run format:check` verifies formatting.
+
+## Architecture
+
+TypeScript + Preact + Vite; Zod for runtime validation. Preact and Zod are the only
+runtime libraries. No router, state framework, backend, content script or service
+worker. Optional settings and widget modules load from the local package.
+System fonts and SVG icons avoid resource fetches.
+
+| Directory        | Responsibility                                                  |
+| ---------------- | --------------------------------------------------------------- |
+| `src/components` | Page elements, dialogs, command palette, error boundaries       |
+| `src/widgets`    | Optional tools and widget catalog                               |
+| `src/settings`   | Appearance, widget, shortcut, profile, and data panels          |
+| `src/services`   | Typed schemas, persistence, images, backups, time, arithmetic   |
+| `src/styles`     | Shared design tokens, responsive page and component styles      |
+| `public`         | MV3 manifest, icons and third-party notices                     |
+| `tests`          | Unit, browser, accessibility, security and release-asset checks |
+| `scripts`        | Build validation, deterministic icon and ZIP generation         |
+
+See [engineering notes](docs/ENGINEERING.md), [privacy policy](docs/PRIVACY.md),
+and the [Chrome Web Store release checklist](docs/RELEASE.md).
+
+## Scope and known limits
+
+Weather, search suggestions and online wallpapers are **Phase 2**, requiring
+provider/terms review and separately enabled network permissions. There are no
+placeholder integrations or permission requests in this release.
+
+Timers reconcile elapsed time after sleep/reopening; they do not notify while all
+Still tabs are closed. Calendar events are local, all-day entries. The calculator
+supports arithmetic; postfix `%` divides by 100. World clocks use your browser’s
+IANA time-zone database. Resizing uses grid widths, not free pixel positioning.
+Simultaneous storage writes are last-write-wins; there is no collaborative editing
+or cloud sync. Custom photo/color combinations may require dimming for readability.
+Backups are unencrypted.
+
+This is a tested Phase 1 release candidate, **not a published or store-approved
+extension**. Publishing the privacy policy, verifying publisher/support details,
+manual assistive-technology/platform review, and store submission remain human gates.

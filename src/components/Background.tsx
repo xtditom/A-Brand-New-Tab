@@ -8,19 +8,49 @@ export function Background({ appearance }: { appearance: Appearance }) {
   const [image, setImage] = useState('');
   const now = useNow(60000);
   const ids = appearance.imageIds;
-  const id = ids.length ? ids[appearance.rotate ? Math.floor(now / (appearance.rotationMinutes * 60000)) % ids.length : 0] : undefined;
+  const id = ids.length
+    ? ids[
+        appearance.rotate ? Math.floor(now / (appearance.rotationMinutes * 60000)) % ids.length : 0
+      ]
+    : undefined;
   useEffect(() => {
-    let cancelled = false; let url = ''; setImage('');
-    if (appearance.background === 'image' && id) getImage(id).then(blob => {
-      if (cancelled) return;
-      if (!blob) throw new Error('Background image is missing. Choose another image in Appearance.');
-      url = URL.createObjectURL(blob); setImage(url);
-    }).catch(e => { if (!cancelled) notifyError(e instanceof Error ? e.message : 'Could not load background.'); });
-    return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
+    let cancelled = false;
+    let url = '';
+    setImage('');
+    if (appearance.background === 'image' && id)
+      getImage(id)
+        .then((blob) => {
+          if (cancelled) return;
+          if (!blob)
+            throw new Error('Background image is missing. Choose another image in Appearance.');
+          url = URL.createObjectURL(blob);
+          setImage(url);
+        })
+        .catch((e) => {
+          if (!cancelled)
+            notifyError(e instanceof Error ? e.message : 'Could not load background.');
+        });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
   }, [appearance.background, id]);
-  return <div class={`background background-${appearance.background}`} aria-hidden="true" style={{ backgroundColor: appearance.background === 'solid' || appearance.background === 'image' ? appearance.backgroundColor : undefined }}>
-    {image && <div class="background-photo" style={{ backgroundImage: `url("${image}")` }} />}
-    {(image || appearance.background === 'solid') && <div class="background-overlay" style={{ opacity: appearance.overlay / 100 }} />}
-    <div class="ambient-grain" />
-  </div>;
+  return (
+    <div
+      class={`background background-${appearance.background}`}
+      aria-hidden="true"
+      style={{
+        backgroundColor:
+          appearance.background === 'solid' || appearance.background === 'image'
+            ? appearance.backgroundColor
+            : undefined,
+      }}
+    >
+      {image && <div class="background-photo" style={{ backgroundImage: `url("${image}")` }} />}
+      {(image || appearance.background === 'solid') && (
+        <div class="background-overlay" style={{ opacity: appearance.overlay / 100 }} />
+      )}
+      <div class="ambient-grain" />
+    </div>
+  );
 }

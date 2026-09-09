@@ -1,0 +1,383 @@
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing);
+  align-items: start;
+  padding-bottom: 40px;
+}
+.widget-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-width: 0;
+  background: color-mix(in srgb, var(--surface) var(--card-opacity), transparent);
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 7px 30px #00000005;
+}
+.widget-wide {
+  grid-column: span 2;
+}
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.widget-header h2 {
+  font-size: calc(12px * var(--font-scale));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+.widget-header h2 svg {
+  color: var(--muted);
+}
+.widget-caption {
+  font-size: calc(11px * var(--font-scale));
+  line-height: 1.7;
+  color: var(--muted);
+}
+.widget-caption.tiny {
+  font-size: calc(9px * var(--font-scale));
+  margin-top: 14px;
+}
+.widget-edit-label {
+  font-size: calc(7px * var(--font-scale));
+  color: var(--faint);
+  letter-spacing: 1px;
+}
+.editing .widget-header {
+  cursor: grab;
+}
+.editing .widget-card {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+.widget-controls {
+  display: flex;
+  gap: 5px;
+  margin: -5px 0 18px;
+  padding: 0 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+.widget-controls > .icon-button:last-child {
+  margin-left: auto;
+}
+.widget-controls .button {
+  font-size: calc(10px * var(--font-scale));
+}
+.inline-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  margin-top: 14px;
+  gap: 5px;
+}
+.inline-form input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  width: 100%;
+  padding: 10px 0;
+  font-size: calc(11px * var(--font-scale));
+}
+.task-list {
+  max-height: 265px;
+  overflow: auto;
+  margin: 12px 0;
+  scrollbar-width: thin;
+}
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+}
+.task-list label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(12px * var(--font-scale));
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.task-list input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.completed {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+.task-list .icon-button {
+  width: 26px;
+  height: 28px;
+}
+.notes-area {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  min-height: 155px;
+  max-height: 450px;
+  font-size: calc(12px * var(--font-scale));
+  line-height: 1.85;
+  padding: 0 2px;
+}
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: calc(9px * var(--font-scale));
+}
+.focus-input {
+  font-size: calc(21px * var(--font-scale));
+  letter-spacing: -0.5px;
+  line-height: 1.5;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 18px;
+  border-radius: 0;
+  width: 100%;
+  margin-bottom: 22px;
+}
+.focus-input::placeholder {
+  font-size: calc(18px * var(--font-scale));
+}
+.focus-widget .button {
+  font-size: calc(10px * var(--font-scale));
+}
+.timer-widget {
+  text-align: center;
+}
+.segmented {
+  display: flex;
+  background: var(--hover);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+  max-width: 245px;
+  margin: 0 auto;
+}
+.segmented button {
+  font-size: calc(10px * var(--font-scale));
+  flex: 1;
+  padding: 7px 8px;
+  color: var(--muted);
+  border-radius: 7px;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 2px 4px #0001;
+}
+.timer-display {
+  font-size: calc(52px * var(--font-scale));
+  font-weight: 300;
+  letter-spacing: -2px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  margin: 25px 0 6px;
+}
+.timer-finished {
+  color: var(--text);
+}
+.timer-status {
+  font-size: calc(10px * var(--font-scale));
+  min-height: 18px;
+}
+.timer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 19px 0;
+}
+.timer-actions .button {
+  font-size: calc(11px * var(--font-scale));
+  min-width: 98px;
+  min-height: 36px;
+  padding: 8px 13px;
+}
+.compact-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: calc(10px * var(--font-scale));
+  color: var(--muted);
+  margin-top: 15px;
+}
+.compact-field input,
+.compact-field select {
+  width: 85px;
+  padding: 6px 8px;
+  font-size: calc(10px * var(--font-scale));
+}
+.calculator-widget form > input {
+  width: 100%;
+  font-size: calc(16px * var(--font-scale));
+  margin-top: 16px;
+  background: transparent;
+  padding: 12px;
+}
+.calculation-result {
+  margin: 17px 0;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+.calculation-result output {
+  font-size: calc(28px * var(--font-scale));
+  font-weight: 350;
+  letter-spacing: -1px;
+}
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -5px -8px 10px;
+}
+.calendar-heading > span {
+  font-size: calc(12px * var(--font-scale));
+}
+.flip {
+  transform: rotate(180deg);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.calendar-grid .day-label {
+  font-size: calc(9px * var(--font-scale));
+  color: var(--faint);
+  padding: 5px 0;
+}
+.calendar-grid button {
+  font-size: calc(10px * var(--font-scale));
+  border-radius: 7px;
+  height: 30px;
+  position: relative;
+}
+.calendar-grid button:hover {
+  background: var(--hover);
+}
+.calendar-grid button.today {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.calendar-grid button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.calendar-grid .has-events::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  bottom: 3px;
+  left: calc(50% - 1px);
+}
+.event-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.event-heading .text-button {
+  font-size: calc(10px * var(--font-scale));
+}
+.event-list {
+  max-height: 140px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.event-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(11px * var(--font-scale));
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.world-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 14px 0;
+}
+.world-list li > div {
+  flex: 1;
+  min-width: 0;
+}
+.world-list strong {
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 450;
+}
+.world-list .widget-caption {
+  display: block;
+  font-size: calc(9px * var(--font-scale));
+}
+.world-list time {
+  font-size: calc(17px * var(--font-scale));
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.world-list .icon-button {
+  width: 25px;
+  height: 28px;
+}
+.quote-widget blockquote {
+  font-family: Georgia, serif;
+  font-size: calc(22px * var(--font-scale));
+  line-height: 1.6;
+  margin: 5px 0 22px;
+  letter-spacing: -0.4px;
+}
+.quote-widget .eyebrow {
+  font-size: calc(8px * var(--font-scale));
+  letter-spacing: 1.5px;
+}
+@media (max-width: 1000px) {
+  .widget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .widget-wide {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 600px) {
+  .widget-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 20px;
+  }
+  .widget-wide {
+    grid-column: auto;
+  }
+  .widget-card {
+    padding: 22px;
+  }
+  .widget-header h2 {
+    font-size: calc(13px * var(--font-scale));
+  }
+  .calendar-grid button {
+    height: 35px;
+  }
+  .task-list label {
+    font-size: calc(13px * var(--font-scale));
+  }
+}

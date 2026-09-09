@@ -1,23 +1,25 @@
 {
   "name": "a-brand-new-tab",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
-  },
+  "version": "0.1.0",
+  "description": "Still \u2014 a private, customizable new tab.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node scripts/validate-build.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "check": "npm run test && npm run build && npm run test:e2e",
+    "package": "npm run build && python3 scripts/package.py",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xtditom/A-Brand-New-Tab.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "license": "UNLICENSED",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/xtditom/A-Brand-New-Tab/issues"
   },
@@ -30,8 +32,13 @@
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.5.0",
+    "prettier": "^3.9.6",
     "typescript": "^7.0.2",
     "vite": "^8.2.2",
     "vitest": "^5.0.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
