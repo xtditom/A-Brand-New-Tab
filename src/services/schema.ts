@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { eventSchema, habitSchema } from './routines-schema';
 
 export const widgetIds = [
   'tasks',
@@ -11,6 +12,7 @@ export const widgetIds = [
   'world',
   'quote',
   'weather',
+  'habits',
 ] as const;
 export type WidgetId = (typeof widgetIds)[number];
 const id = z
@@ -129,21 +131,8 @@ export const profileSchema = z.object({
     timer: timerSchema,
   }),
   timer: timerSchema,
-  events: z
-    .array(
-      z.object({
-        id,
-        date: z
-          .string()
-          .regex(/^\d{4}-\d{2}-\d{2}$/)
-          .refine(
-            (v) => !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v,
-          ),
-        text: text(120).min(1),
-      }),
-    )
-    .max(200)
-    .refine(uniqueIds, 'Duplicate event.'),
+  events: z.array(eventSchema).max(200).refine(uniqueIds, 'Duplicate event.'),
+  habits: z.array(habitSchema).max(12).refine(uniqueIds, 'Duplicate habit.').default([]),
   zones: z
     .array(
       z
@@ -162,7 +151,7 @@ export const profileSchema = z.object({
 });
 export const settingsSchema = z
   .object({
-    version: z.literal(2),
+    version: z.literal(3),
     activeProfile: id,
     profiles: z.array(profileSchema).min(1).max(8),
   })
@@ -173,8 +162,13 @@ export const settingsSchema = z
   );
 // Read old documents without writing until the next successful user edit.
 export const persistedSettingsSchema = z.preprocess((value) => {
-  if (typeof value === 'object' && value !== null && 'version' in value && value.version === 1)
-    return { ...value, version: 2 };
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'version' in value &&
+    (value.version === 1 || value.version === 2)
+  )
+    return { ...value, version: 3 };
   return value;
 }, settingsSchema);
 export type Settings = z.infer<typeof settingsSchema>;
@@ -229,10 +223,11 @@ export function defaultProfile(name = 'Personal', profileId: string = newId()): 
     },
     timer: { mode: 'countdown', duration: 300, remaining: 300000, startedAt: null },
     events: [],
+    habits: [],
     zones: ['America/New_York', 'Europe/London', 'Asia/Tokyo'],
   };
 }
 export function defaultSettings(): Settings {
   const profile = defaultProfile('Personal', 'personal');
-  return { version: 2, activeProfile: profile.id, profiles: [profile] };
+  return { version: 3, activeProfile: profile.id, profiles: [profile] };
 }

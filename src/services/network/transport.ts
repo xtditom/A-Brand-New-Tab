@@ -53,7 +53,7 @@ export async function requestBlob(
       cache: 'no-store',
       headers:
         host.endsWith('wikipedia.org') || host === 'commons.wikimedia.org'
-          ? { 'Api-User-Agent': 'Still/0.2 (https://github.com/xtditom/A-Brand-New-Tab)' }
+          ? { 'Api-User-Agent': 'Still/0.3 (https://github.com/xtditom/A-Brand-New-Tab)' }
           : {},
     });
     if (response.status === 429 || response.status === 503) {

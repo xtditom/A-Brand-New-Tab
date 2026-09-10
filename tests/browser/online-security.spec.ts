@@ -78,7 +78,7 @@ test('version-1 storage migrates without rewriting until a user edit and never e
   await page.getByRole('combobox', { name: 'Search engine' }).selectOption('brave');
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('still.settings.v1')!).version),
-  ).toBe(2);
+  ).toBe(3);
   expect(requests).toEqual([]);
 });
 

@@ -55,9 +55,9 @@ export default function DataPanel() {
       <fieldset class="settings-group">
         <legend>Backup & restore</legend>
         <p class="hint">
-          Backups include every profile, note, task, event, timer, and uploaded background. Keep the
-          file somewhere private; it isn’t encrypted. Saved weather locations are included. Network
-          consent and downloaded online photos are excluded.
+          Backups include every profile, note, task, habit history, recurring event, timer, and
+          uploaded background. Keep the file somewhere private; it isn’t encrypted. Saved weather
+          locations are included. Network consent and downloaded online photos are excluded.
         </p>
         <div class="button-row">
           <button
@@ -207,8 +207,8 @@ export default function DataPanel() {
           <div class="inline-confirm">
             <h4>Start with a clean slate?</h4>
             <p>
-              This deletes all profiles, notes, tasks, events, and local photos. It cannot be
-              undone.
+              This deletes all profiles, notes, tasks, habits, events, and local photos. It cannot
+              be undone.
             </p>
             <div class="button-row">
               <button

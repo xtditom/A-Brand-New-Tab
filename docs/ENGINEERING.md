@@ -2,7 +2,7 @@
 
 ## Startup and isolation
 
-`main.tsx` renders after reading a bounded, validated version-2 local snapshot (version 1 migrates on read).
+`main.tsx` renders after reading a bounded, validated version-3 local snapshot (versions 1 and 2 migrate on read).
 Default profile IDs are deterministic so fresh tabs agree. Preact escapes user
 content; no innerHTML. The build validator measures the entire static import
 graph, not just the entry file. Size measurements are not universal startup times.
@@ -24,7 +24,8 @@ are last-write-wins, including changes to different fields. Sequential changes
 merge against the newest snapshot. Collaborative editing is out of scope.
 
 Limits: 8 profiles; per profile 40 shortcuts, 100 tasks, 20,000 note characters,
-200 events, 6 zones and 6 photos. Backups: 40 MB. Images: JPG/PNG/WebP, 5 MB,
+200 event/series records, 12 habits, 6 zones and 6 photos. Each habit has at most
+366 completion dates; a series has at most 366 skipped dates. Backups: 40 MB. Images: JPG/PNG/WebP, 5 MB,
 32 megapixels, re-encoded to max 2560 pixels on the long edge and 512 KiB per photo.
 Complex images are downscaled further to keep every full backup importable. SVG uploads are
 excluded. Backups validate references and unique IDs before staging new photos.
@@ -65,12 +66,21 @@ before rewriting snapshots. Keep earlier ZIPs/backups for upgrade/rollback testi
 
 See [Phase 2 architecture](PHASE_2.md) for consent, permission, provider, caching,
 cancellation and restore contracts. The storage key remains `still.settings.v1`
-for installed-user continuity, while its payload version is 2. Unknown future
+for installed-user continuity, while its payload version is 3. Unknown future
 versions remain locked for recovery. Backup envelope version remains 1 and accepts
-version-1 or version-2 settings. Migration itself does not rewrite the source.
+version-1, version-2 or version-3 settings. Migration itself does not rewrite the source.
 
 The extension browser is the permission authority. Vite preview has no extension
 permission API and uses the same explicit local consent plus CSP and fetch
 allowlists. Permission-denial/revocation browser tests inject a typed Chrome API
 mock; the real unpacked extension is separately smoke-tested. Real Chrome prompt
 acceptance/dismissal remains a manual platform release gate.
+
+## Local routines
+
+Civil dates use bounded ISO dates and UTC component arithmetic to avoid DST
+interval errors. Recurrences are calculated for displayed dates; never expand an
+indefinite series. Habit streaks scan at most 366 days per habit. The selected
+profile owns all routine content. Widget instances are keyed by profile plus widget
+ID, so drafts and calendar selections do not leak between profiles. See
+[Phase 3](PHASE_3.md) for detailed behavior and retention rules.

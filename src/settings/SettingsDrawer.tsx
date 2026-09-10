@@ -74,7 +74,7 @@ export default function SettingsDrawer({
           <span class="status-dot" />
           {error ? 'Check storage status' : 'Saved on this device'}
         </span>
-        <span>Still · v0.2.0</span>
+        <span>Still · v0.3.0</span>
       </footer>
     </Modal>
   );

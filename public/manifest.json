@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Still \u2014 A Brand New Tab",
   "short_name": "Still",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A quiet new tab with local-first shortcuts, focus tools, notes, and thoughtful customization. No tracking. No accounts.",
   "minimum_chrome_version": "120",
   "chrome_url_overrides": {

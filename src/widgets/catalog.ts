@@ -13,6 +13,13 @@ export const catalog: {
     icon: 'focus',
     tag: 'START HERE',
   },
+  {
+    id: 'habits',
+    name: 'Habits',
+    description: 'Small steps, on your schedule.',
+    icon: 'check',
+    tag: 'NEW',
+  },
   { id: 'tasks', name: 'Tasks', description: 'A little less on your mind.', icon: 'tasks' },
   {
     id: 'notes',

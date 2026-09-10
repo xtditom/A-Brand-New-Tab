@@ -52,7 +52,16 @@ describe('versioned settings', () => {
   });
   it('rejects invalid dates and time zones', () => {
     const s = defaultSettings();
-    s.profiles[0].events = [{ id: 'event', date: '2026-02-30', text: 'Invalid' }];
+    s.profiles[0].events = [
+      {
+        id: 'event',
+        date: '2026-02-30',
+        text: 'Invalid',
+        repeat: 'none',
+        until: null,
+        skipped: [],
+      },
+    ];
     expect(settingsSchema.safeParse(s).success).toBe(false);
     s.profiles[0].events = [];
     s.profiles[0].zones = ['Moon/Crater'];

@@ -212,7 +212,7 @@ test('corrupt storage is preserved until explicit reset', async ({ page }) => {
   await expect(page.getByText('Everything has been reset. A fresh start.')).toBeVisible();
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('still.settings.v1')!).version),
-  ).toBe(2);
+  ).toBe(3);
 });
 test('malformed imports preserve data, valid backup restore requires confirmation', async ({
   page,

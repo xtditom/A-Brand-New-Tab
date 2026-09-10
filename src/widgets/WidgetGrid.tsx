@@ -8,6 +8,7 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { catalog } from './catalog';
 
 const widgets: Record<WidgetId, ComponentType<{ profile: Profile; onSettings: () => void }>> = {
+  habits: lazy(() => import('./habits/Habits')),
   weather: lazy(() => import('./Weather')),
   tasks: lazy(() => import('./Productivity').then((m) => ({ default: m.Tasks }))),
   notes: lazy(() => import('./Productivity').then((m) => ({ default: m.Notes }))),
@@ -44,7 +45,7 @@ export default function WidgetGrid({
         const info = catalog.find((w) => w.id === widget.id)!;
         return (
           <article
-            key={widget.id}
+            key={`${profile.id}:${widget.id}`}
             class={`widget-card ${widget.size === 'wide' ? 'widget-wide' : ''}`}
             aria-label={info.name}
             onDragOver={(e) => {

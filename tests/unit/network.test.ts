@@ -48,7 +48,7 @@ describe('migration and consent boundary', () => {
     delete old.profiles[0].appearance.wallpaper;
     old.profiles[0].notes = 'Keep me';
     const next = persistedSettingsSchema.parse(old);
-    expect(next.version).toBe(2);
+    expect(next.version).toBe(3);
     expect(next.profiles[0].weather.location).toBeNull();
     expect(next.profiles[0].notes).toBe('Keep me');
     expect(old.version).toBe(1);

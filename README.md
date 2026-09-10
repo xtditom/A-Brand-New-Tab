@@ -2,10 +2,10 @@
 
 A quiet, local-first new tab. Minimal by default; useful when you make it yours.
 
-**Phase 2 is implemented:** the offline foundation plus separately enabled weather,
-Wikipedia topic suggestions and licensed Commons wallpapers. No required permissions,
+**Phase 3 is implemented:** optional habit tracking, recurring local events and
+keyboard calendar navigation, alongside the offline foundation and optional online features. No required permissions,
 accounts or analytics; no network requests in the default experience. See the
-[product plan](docs/PRODUCT_PLAN.md) and [Phase 2 design](docs/PHASE_2.md).
+[product plan](docs/PRODUCT_PLAN.md) and [Phase 2 design](docs/PHASE_2.md) and [Phase 3 plan](docs/PHASE_3.md).
 
 ## Run it
 
@@ -37,7 +37,9 @@ directory so the unpacked extension retains its identity and local data.
 - **Essentials:** digital or analog clock, date, custom greeting, five search
   engines, custom HTTP(S) shortcuts, and small optional shortcut preset categories.
 - **Optional widgets:** tasks, quick notes, daily focus, Pomodoro, timer/stopwatch,
-  arithmetic calculator, calendar with local events, world clocks, and daily thoughts.
+  arithmetic calculator, calendar with local events, world clocks, daily thoughts, and habits with weekday schedules, recent check-ins and streaks.
+- **Calendar:** local all-day events with daily, weekday, weekly, monthly or yearly
+  recurrence, optional end dates, reversible skipped occurrences and keyboard navigation.
 - **Appearance:** light/dark/system themes, arbitrary accent and solid colors,
   three ambient gradients, six local photos per profile with automatic rotation,
   dimming, typography, text size, spacing, radius, blur, opacity, and page width.
@@ -71,7 +73,7 @@ backups, quota failures, photo backup round trips, and the actual MV3 override i
 Chromium. Review images are generated in `test-results/` and listing assets in
 `release/store-assets/`. Use `npm run check` for the full gate.
 
-`npm run package` creates `release/still-0.2.0.zip` with the manifest at its root.
+`npm run package` creates `release/still-0.3.0.zip` with the manifest at its root.
 The validator rejects unexpected permissions, remote/dynamic scripts, missing
 icons, and oversized startup/total JavaScript. The lockfile pins installed versions.
 `npm run format` formats source; `npm run format:check` verifies formatting.
@@ -111,8 +113,10 @@ supports arithmetic; postfix `%` divides by 100. World clocks use your browserâ€
 IANA time-zone database. Resizing uses grid widths, not free pixel positioning.
 Simultaneous storage writes are last-write-wins; there is no collaborative editing
 or cloud sync. Custom photo/color combinations may require dimming for readability.
-Backups are unencrypted.
+Backups are unencrypted. Habits retain at most 366 check-in dates; the rolling
+window is trimmed when a check-in is edited. Streaks use the current schedule.
+Monthly/yearly events skip nonexistent dates. There is no external calendar sync.
 
-This is a tested Phase 2 release candidate, **not a published or store-approved
+This is a tested Phase 3 release candidate, **not a published or store-approved
 extension**. Publishing the privacy policy, verifying publisher/support details,
 manual assistive-technology/platform review, and store submission remain human gates.

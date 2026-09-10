@@ -1,6 +1,6 @@
 # Still privacy policy
 
-Effective date: September 9, 2026 · Applies to Still 0.2.0
+Effective date: September 10, 2026 · Applies to Still 0.3.0
 
 Still replaces your new-tab page with a customizable personal workspace. It does
 not operate a server, require an account, or include advertising, analytics,
@@ -10,7 +10,8 @@ widget content through the extension and does not sell that content.
 ## Data stored on your device
 
 Preferences, profiles, greetings, shortcuts, notes, tasks, focus entries, local
-calendar events, time zones, timers and optional weather locations are stored in
+calendar events (including recurrence rules and skipped dates), habit names,
+weekday schedules, check-in dates, time zones, timers and optional weather locations are stored in
 extension-origin local storage. Device connection consent is stored separately.
 Your uploaded photos are decoded, resized and re-encoded locally in IndexedDB.
 Original files are not changed or uploaded. Still does not use Chrome Sync.
@@ -75,6 +76,13 @@ uninstalled. Hiding a widget preserves its content. Appearance reset preserves
 uploaded photos. Deleting a profile removes its settings/content; unreferenced
 photo blobs can remain until a full reset. Files on your computer are unaffected.
 
+Each profile supports up to 12 habits with at most 366 check-in dates each.
+Editing a check-in trims entries outside the latest 366 calendar days. Inactive
+profiles are not automatically rewritten; records can remain until an edit,
+deletion or reset. Streaks and progress are calculated locally from your records.
+Recurring events store at most 366 skipped dates per series, until restored or
+deleted. None of this content is sent to a provider.
+
 The online cache holds at most eight forecast locations and three resized photos
 of at most 512 KiB each. Forecasts refresh after 30 minutes and can be shown stale
 for up to 24 hours. Wallpaper cache refreshes after 7 days and can be shown offline
@@ -87,7 +95,7 @@ and clears its cache. **Your data → Reset everything** turns connections off a
 clears profile content, local photos and online caches. Failures are reported;
 if Chrome permissions cannot be removed, remove access in Chrome's extension settings.
 
-**Export backup** includes current profiles, saved weather locations and uploaded
+**Export backup** includes current profiles, habit history, recurring events, saved weather locations and uploaded
 photos. Connection consent and downloaded online photos are excluded. Import is
 local, validated and requires confirmation. Restore turns all connections off and
 clears online caches before applying imported settings; online features need fresh

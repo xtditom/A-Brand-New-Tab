@@ -1,6 +1,6 @@
 # Chrome Web Store release checklist
 
-Still 0.2.0 is a Phase 2 candidate. Automated checks do not establish store approval.
+Still 0.3.0 is a Phase 3 candidate. Automated checks do not establish store approval.
 
 ## Reproducible technical gate
 
@@ -15,7 +15,7 @@ npm audit --audit-level=high
 npm run package
 ```
 
-Artifacts: `release/still-0.2.0.zip`, listing images in `release/store-assets/`,
+Artifacts: `release/still-0.3.0.zip`, listing images in `release/store-assets/`,
 browser evidence in `test-results/`. The ZIP contains only `dist/` contents with
 the manifest at its root. Icons and runtime license notices are bundled. No remote
 code, source maps, dev server, or node_modules belongs in the ZIP.
@@ -29,7 +29,8 @@ thoughtful customization. No tracking. No accounts.
 
 **Description:** Make a little room for your day. Still replaces your new tab with
 a calm clock, search, and favorite shortcuts. Add only what helps: tasks, notes,
-daily focus, Pomodoro, stopwatch, calculator, calendar, world clocks, or a thought
+daily focus, habits, Pomodoro, stopwatch, calculator, recurring local calendar
+events, world clocks, or a thought
 for the day. Choose light or dark, pick your colors, add your photos, and arrange
 widgets. Create profiles for work and downtime. Quick actions put tools a keyboard
 shortcut away. Back up your whole space, including photos.
@@ -71,7 +72,8 @@ storage does not require the Chrome `storage` API permission.
   automation does not cover those platforms or human usability.
 - Manually exercise real optional permission prompts: accept, deny, dismiss, revoke
   in Chrome, re-enable, and one-time location denial. Confirm v1-to-v2 upgrades keep
-  existing data and do not enable any connection. Test provider outages and offline rotation.
+  existing data and do not enable any connection. Also check v1/v2-to-v3 upgrades,
+  leap-day/month-end recurrence, local-date changes, habit correction and routine backups. Test provider outages and offline rotation.
 - Verify install/update/uninstall, extension conflicts/new-tab ownership, data
   removal, long content, disk-full behavior and backup safety.
 - Upload the tested ZIP, resolve dashboard validation, select distribution, submit

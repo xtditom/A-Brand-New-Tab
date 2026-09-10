@@ -31,10 +31,17 @@ consent, narrow optional permissions, caching, cancellation and revoke/delete
 controls. Backup restore disables all connections. See [Phase 2](PHASE_2.md) for
 provider terms, data contracts, milestones and source references.
 
-### Advanced
+### Phase 3 / local routines (implemented)
+
+Optional habit tracking with weekday schedules, recent check-ins and bounded
+history; recurring local calendar events with end dates and reversible skipped
+occurrences; keyboard date navigation. No new permissions or network access.
+See [Phase 3](PHASE_3.md) for architecture, limits and implementation milestones.
+
+### Advanced / remaining
 
 Touch-friendly freeform widget positioning/resizing if user research supports it,
-optional recurring events and habit tracking, import adapters, localization,
+import adapters, localization,
 Firefox packaging, and optional alarms/notifications for closed-tab timers.
 Avoid integrations requiring account credentials until there is a clear need.
 
